@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: stocktrader-app/Dockerfile
+
+  nginx:
+    build:
+      context: ./stocktrader-nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - app

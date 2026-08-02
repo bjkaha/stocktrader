@@ -1,0 +1,4 @@
+rootProject.name = 'stocktrader'
+
+include 'stocktrader-domain'
+include 'stocktrader-app'

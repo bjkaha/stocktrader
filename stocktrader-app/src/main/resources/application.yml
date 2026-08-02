@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: stocktrader-app
+
+server:
+  port: 8080

@@ -1,0 +1,8 @@
+plugins {
+    id 'java-library'
+    id 'groovy'
+}
+
+dependencies {
+    api 'org.springframework:spring-context'
+}
