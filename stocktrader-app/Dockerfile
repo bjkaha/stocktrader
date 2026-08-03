@@ -15,9 +15,12 @@ FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
 RUN addgroup -S stocktrader && adduser -S stocktrader -G stocktrader
-USER stocktrader
 
 COPY --from=build /workspace/stocktrader-app/build/libs/stocktrader-app.jar app.jar
+COPY stocktrader-app/entrypoint.sh /usr/local/bin/app-entrypoint.sh
+RUN chmod +x /usr/local/bin/app-entrypoint.sh
+
+USER stocktrader
 
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["/usr/local/bin/app-entrypoint.sh"]

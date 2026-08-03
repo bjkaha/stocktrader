@@ -5,4 +5,5 @@ plugins {
 
 dependencies {
     api 'org.springframework:spring-context'
+    api 'org.springframework.vault:spring-vault-core:3.2.1'
 }
