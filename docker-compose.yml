@@ -15,6 +15,7 @@ services:
       VAULT_URI: http://vault:8200
     volumes:
       - stocktrader-vault-data:/vault-data:ro
+      - stocktrader-app-logs:/app/logs
     depends_on:
       - vault
 
@@ -28,3 +29,4 @@ services:
 
 volumes:
   stocktrader-vault-data:
+  stocktrader-app-logs:

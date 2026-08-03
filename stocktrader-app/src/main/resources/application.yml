@@ -5,6 +5,26 @@ spring:
 server:
   port: 8080
 
+logging:
+  file:
+    path: ${LOG_PATH:logs}
+  level:
+    root: INFO
+    com.stocktrader: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  info:
+    env:
+      enabled: true
+
+info:
+  profile:
+    active: ${spring.profiles.active:default}
+
 vault:
   uri: ${VAULT_URI:http://localhost:8200}
   token: ${VAULT_TOKEN:unset}

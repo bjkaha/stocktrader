@@ -18,7 +18,11 @@ RUN addgroup -S stocktrader && adduser -S stocktrader -G stocktrader
 
 COPY --from=build /workspace/stocktrader-app/build/libs/stocktrader-app.jar app.jar
 COPY stocktrader-app/entrypoint.sh /usr/local/bin/app-entrypoint.sh
-RUN chmod +x /usr/local/bin/app-entrypoint.sh
+# chown /app to stocktrader (not root's default from WORKDIR/COPY) so the
+# non-root user below can create /app/logs for the app's log files.
+RUN chmod +x /usr/local/bin/app-entrypoint.sh && \
+    mkdir -p /app/logs && \
+    chown -R stocktrader:stocktrader /app
 
 USER stocktrader
 

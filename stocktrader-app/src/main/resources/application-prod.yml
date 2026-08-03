@@ -1,0 +1,14 @@
+logging:
+  level:
+    root: WARN
+    com.stocktrader: INFO
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoint:
+    health:
+      show-details: never
