@@ -18,7 +18,9 @@ RUN addgroup -S stocktrader && adduser -S stocktrader -G stocktrader
 
 COPY --from=build /workspace/stocktrader-app/build/libs/stocktrader-app.jar app.jar
 COPY stocktrader-app/entrypoint.sh /usr/local/bin/app-entrypoint.sh
-RUN chmod +x /usr/local/bin/app-entrypoint.sh
+RUN chmod +x /usr/local/bin/app-entrypoint.sh && \
+    mkdir -p /app/logs && \
+    chown -R stocktrader:stocktrader /app
 
 USER stocktrader
 
