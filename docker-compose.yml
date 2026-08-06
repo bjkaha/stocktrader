@@ -1,12 +1,4 @@
 services:
-  vault:
-    build:
-      context: ./stocktrader-vault
-    volumes:
-      - stocktrader-vault-data:/vault/data
-    ports:
-      - "8200:8200"
-
   app:
     build:
       context: .
@@ -16,11 +8,7 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - stocktrader-vault-data:/vault-data:ro
       - stocktrader-app-logs:/app/logs
-    depends_on:
-      - vault
 
 volumes:
-  stocktrader-vault-data:
   stocktrader-app-logs:
