@@ -1,32 +1,16 @@
 services:
-  vault:
-    build:
-      context: ./stocktrader-vault
-    volumes:
-      - stocktrader-vault-data:/vault/data
-    ports:
-      - "8200:8200"
-
   app:
     build:
       context: .
       dockerfile: stocktrader-app/Dockerfile
     environment:
-      VAULT_URI: http://vault:8200
-    volumes:
-      - stocktrader-vault-data:/vault-data:ro
-      - stocktrader-app-logs:/app/logs
-    depends_on:
-      - vault
-
-  nginx:
-    build:
-      context: ./stocktrader-nginx
+      VAULT_URI: ${VAULT_URI}
+      VAULT_ROLE_ID: ${VAULT_ROLE_ID}
+      VAULT_SECRET_ID: ${VAULT_SECRET_ID}
     ports:
-      - "80:80"
-    depends_on:
-      - app
+      - "8080:8080"
+    volumes:
+      - stocktrader-app-logs:/app/logs
 
 volumes:
-  stocktrader-vault-data:
   stocktrader-app-logs:
