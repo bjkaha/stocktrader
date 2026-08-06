@@ -13,19 +13,13 @@ services:
       dockerfile: stocktrader-app/Dockerfile
     environment:
       VAULT_URI: http://vault:8200
+    ports:
+      - "8080:8080"
     volumes:
       - stocktrader-vault-data:/vault-data:ro
       - stocktrader-app-logs:/app/logs
     depends_on:
       - vault
-
-  nginx:
-    build:
-      context: ./stocktrader-nginx
-    ports:
-      - "80:80"
-    depends_on:
-      - app
 
 volumes:
   stocktrader-vault-data:

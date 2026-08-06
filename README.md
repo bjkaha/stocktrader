@@ -16,7 +16,6 @@ Multi-module Spring Boot project (currently a bare-bones skeleton).
     credentials move into Vault).
 - `stocktrader-app` — Spring MVC app. Depends on `stocktrader-domain` and imports its config.
   Currently just exposes `GET /hello` → `"Hello"`.
-- `stocktrader-nginx` — nginx reverse-proxy config/Dockerfile that fronts `stocktrader-app`.
 - `stocktrader-vault` — HashiCorp Vault running in "production mode" (raft storage, TLS-disabled
   listener, auto init/unseal — see caveats below) for local Docker use.
 
@@ -46,8 +45,8 @@ be reachable (the client is lazy), so this works fine without Vault running.
 docker compose up --build
 ```
 
-This starts Vault, the app, and nginx. The app is reachable through nginx on
-[http://localhost/hello](http://localhost/hello). The Vault UI is reachable directly at
+This starts Vault and the app. The app is reachable directly on
+[http://localhost:8080/hello](http://localhost:8080/hello). The Vault UI is reachable directly at
 [http://localhost:8200/ui](http://localhost:8200/ui).
 
 ### Vault: "production mode", locally
