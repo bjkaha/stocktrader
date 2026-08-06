@@ -45,7 +45,8 @@ docker compose up --build
 
 This starts the app, reachable on
 [http://localhost:8080/hello](http://localhost:8080/hello). Vault is no longer launched by this
-project — point `VAULT_URI` (and `VAULT_TOKEN`, if needed) at a Vault instance running elsewhere.
+project — point `VAULT_URI`, `VAULT_ROLE_ID`, and `VAULT_SECRET_ID` at a Vault instance (with an
+AppRole configured) running elsewhere.
 
 ## Tests
 

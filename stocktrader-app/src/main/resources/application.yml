@@ -27,4 +27,6 @@ info:
 
 vault:
   uri: ${VAULT_URI:http://localhost:8200}
-  token: ${VAULT_TOKEN:unset}
+  app-role:
+    role-id: ${VAULT_ROLE_ID:unset}
+    secret-id: ${VAULT_SECRET_ID:unset}

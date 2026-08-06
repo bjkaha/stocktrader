@@ -4,7 +4,9 @@ services:
       context: .
       dockerfile: stocktrader-app/Dockerfile
     environment:
-      VAULT_URI: http://vault:8200
+      VAULT_URI: ${VAULT_URI}
+      VAULT_ROLE_ID: ${VAULT_ROLE_ID}
+      VAULT_SECRET_ID: ${VAULT_SECRET_ID}
     ports:
       - "8080:8080"
     volumes:
