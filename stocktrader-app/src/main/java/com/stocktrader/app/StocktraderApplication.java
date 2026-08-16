@@ -1,12 +1,9 @@
 package com.stocktrader.app;
 
-import com.stocktrader.config.DomainConfig;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.Import;
 
-@SpringBootApplication
-@Import(DomainConfig.class)
+@SpringBootApplication(scanBasePackages = "com.stocktrader")
 public class StocktraderApplication {
 
     public static void main(String[] args) {

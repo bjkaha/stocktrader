@@ -7,6 +7,8 @@ import org.springframework.vault.core.VaultKeyValueOperationsSupport.KeyValueBac
 import org.springframework.vault.support.VaultResponse;
 import reactor.core.publisher.Mono;
 
+import java.util.Map;
+
 @Service
 public class SecretService {
 
@@ -16,10 +18,24 @@ public class SecretService {
         this.keyValueOperations = vaultTemplate.opsForKeyValue("secret", KeyValueBackend.KV_2);
     }
 
+    /**
+     * @param key top-level key, or dot-separated path (e.g. "postgresql.host") to a nested value
+     */
     public Mono<String> readSecret(String path, String key) {
         return keyValueOperations.get(path)
                 .mapNotNull(VaultResponse::getData)
-                .mapNotNull(data -> data.get(key))
+                .mapNotNull(data -> resolve(data, key))
                 .map(Object::toString);
+    }
+
+    private static Object resolve(Map<String, Object> data, String key) {
+        Object value = data;
+        for (String segment : key.split("\\.")) {
+            if (!(value instanceof Map<?, ?> map)) {
+                return null;
+            }
+            value = map.get(segment);
+        }
+        return value;
     }
 }

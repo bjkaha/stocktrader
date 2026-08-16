@@ -1,13 +1,11 @@
 package com.stocktrader.app
 
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.boot.test.autoconfigure.web.reactive.AutoConfigureWebTestClient
-import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.boot.test.autoconfigure.web.reactive.WebFluxTest
 import org.springframework.test.web.reactive.server.WebTestClient
 import spock.lang.Specification
 
-@SpringBootTest
-@AutoConfigureWebTestClient
+@WebFluxTest(HelloController)
 class HelloControllerSpec extends Specification {
 
     @Autowired

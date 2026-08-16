@@ -7,4 +7,6 @@ dependencies {
     api 'org.springframework:spring-context'
     api 'org.springframework:spring-webflux'
     api 'org.springframework.vault:spring-vault-core:3.2.1'
+    api 'org.springframework.boot:spring-boot-starter-data-jdbc'
+    runtimeOnly 'org.postgresql:postgresql'
 }
