@@ -4,6 +4,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
-@Import({VaultConfig.class, DataSourceConfig.class})
+@Import({VaultConfig.class, DataSourceConfig.class, QuestDbConfig.class})
 public class DomainConfig {
 }

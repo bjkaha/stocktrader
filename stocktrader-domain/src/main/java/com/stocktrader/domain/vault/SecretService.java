@@ -28,6 +28,16 @@ public class SecretService {
                 .map(Object::toString);
     }
 
+    /**
+     * Blocks for use at application startup (e.g. building a DataSource bean), not on a request path.
+     */
+    public String readRequired(String path, String key) {
+        return readSecret(path, key)
+                .blockOptional()
+                .orElseThrow(() -> new IllegalStateException(
+                        "Missing Vault secret '%s' at path '%s'".formatted(key, path)));
+    }
+
     private static Object resolve(Map<String, Object> data, String key) {
         Object value = data;
         for (String segment : key.split("\\.")) {
