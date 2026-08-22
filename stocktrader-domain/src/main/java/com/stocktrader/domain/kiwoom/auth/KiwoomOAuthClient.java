@@ -49,7 +49,14 @@ public class KiwoomOAuthClient {
                 .header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
                 .bodyValue(new KiwoomOAuthRevokeRequest(credentials, token))
                 .retrieve()
-                .toBodilessEntity()
-                .then();
+                .bodyToMono(KiwoomOAuthRevokeResponse.class)
+                .handle((response, sink) -> {
+                    if (response.returnCode() != 0) {
+                        sink.error(new IllegalStateException("Failed to revoke Kiwoom token: " + response.returnMsg()));
+                        return;
+                    }
+                    log.info("Kiwoom token revoked.");
+                    sink.complete();
+                });
     }
 }

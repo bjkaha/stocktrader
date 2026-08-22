@@ -83,7 +83,7 @@ class KiwoomOAuthClientSpec extends Specification {
 
     def "revokeToken sends appkey, secretkey and the token being revoked"() {
         given:
-        stubbedResponse = '{"return_code":0,"return_msg":"정상적으로 처리되었습니다"}'
+        stubbedResponse = '{"return_msg":"정상적으로 처리되었습니다","return_code":0}'
 
         when:
         newClient().revokeToken("tok-abc").block()
@@ -91,5 +91,17 @@ class KiwoomOAuthClientSpec extends Specification {
         then:
         capturedContentType == "application/json;charset=UTF-8"
         capturedBody == '{"appkey":"APPKEY123","secretkey":"APPSECRET456","token":"tok-abc"}'
+    }
+
+    def "revokeToken fails when the API reports a non-zero return_code"() {
+        given:
+        stubbedResponse = '{"return_msg":"이미 폐기된 토큰입니다","return_code":1}'
+
+        when:
+        newClient().revokeToken("tok-abc").block()
+
+        then:
+        def ex = thrown(IllegalStateException)
+        ex.message.contains("이미 폐기된 토큰입니다")
     }
 }
