@@ -24,5 +24,5 @@ RUN chmod +x /usr/local/bin/app-entrypoint.sh && \
 
 USER stocktrader
 
-EXPOSE 8080
+EXPOSE 10001
 ENTRYPOINT ["/usr/local/bin/app-entrypoint.sh"]

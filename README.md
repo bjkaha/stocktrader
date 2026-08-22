@@ -30,7 +30,7 @@ Single-module Spring Boot project (currently a bare-bones skeleton).
 ./gradlew bootRun
 ```
 
-Then `curl http://localhost:8080/hello`.
+Then `curl http://localhost:10001/hello`.
 
 Note: `SecretService` (see above) is still instantiated at startup even though nothing calls it
 yet, which means a `VaultTemplate` bean gets constructed — this doesn't require Vault to actually
@@ -43,7 +43,7 @@ docker compose up --build
 ```
 
 This starts the app, reachable on
-[http://localhost:8080/hello](http://localhost:8080/hello). Vault is no longer launched by this
+[http://localhost:10001/hello](http://localhost:10001/hello). Vault is no longer launched by this
 project — point `VAULT_URI`, `VAULT_ROLE_ID`, and `VAULT_SECRET_ID` at a Vault instance (with an
 AppRole configured) running elsewhere.
 
