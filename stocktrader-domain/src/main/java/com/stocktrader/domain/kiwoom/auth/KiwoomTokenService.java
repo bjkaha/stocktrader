@@ -1,8 +1,9 @@
-package com.stocktrader.domain.kiwoom;
+package com.stocktrader.domain.kiwoom.auth;
 
 import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
 import java.time.Duration;
@@ -13,6 +14,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * Caches the Kiwoom OAuth token, transparently refreshes it once it's close to expiry,
  * and revokes the last issued token when the application shuts down.
  */
+@Service
 public class KiwoomTokenService {
 
     private static final Logger log = LoggerFactory.getLogger(KiwoomTokenService.class);

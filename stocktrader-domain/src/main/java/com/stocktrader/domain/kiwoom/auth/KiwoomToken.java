@@ -1,4 +1,4 @@
-package com.stocktrader.domain.kiwoom;
+package com.stocktrader.domain.kiwoom.auth;
 
 import java.time.Instant;
 

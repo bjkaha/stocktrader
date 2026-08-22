@@ -1,5 +1,7 @@
 package com.stocktrader.domain.kiwoom
 
+import com.stocktrader.domain.kiwoom.auth.KiwoomCredentials
+import com.stocktrader.domain.kiwoom.auth.KiwoomOAuthClient
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpHandler
 import com.sun.net.httpserver.HttpServer

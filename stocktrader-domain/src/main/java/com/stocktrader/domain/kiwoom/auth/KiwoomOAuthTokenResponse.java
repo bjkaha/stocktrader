@@ -1,11 +1,12 @@
-package com.stocktrader.domain.kiwoom;
+package com.stocktrader.domain.kiwoom.auth;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-record KiwoomTokenResponse(
+public record KiwoomOAuthTokenResponse(
         @JsonProperty("return_code") int returnCode,
         @JsonProperty("return_msg") String returnMsg,
         @JsonProperty("token_type") String tokenType,
-        String token,
-        @JsonProperty("expires_dt") String expiresDt) {
+        @JsonProperty("token") String token,
+        @JsonProperty("expires_dt") String expiresDt
+) {
 }
