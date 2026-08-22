@@ -58,6 +58,9 @@ public class SecretService {
     }
 
     private static Object resolve(Map<String, Object> data, String key) {
+        if (data.containsKey(key)) {
+            return data.get(key);
+        }
         Object value = data;
         for (String segment : key.split("\\.")) {
             if (!(value instanceof Map<?, ?> map)) {
