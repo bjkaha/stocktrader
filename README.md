@@ -4,11 +4,10 @@ Single-module Spring Boot project (currently a bare-bones skeleton).
 
 ## Structure
 
-- `com.stocktrader.config` — Spring `@Configuration` classes:
-  [`DomainConfig`](src/main/java/com/stocktrader/config/DomainConfig.java) component-scans
-  `com.stocktrader.domain` for services and imports
-  [`VaultConfig`](src/main/java/com/stocktrader/config/VaultConfig.java), which just defines the
-  `VaultTemplate` bean.
+- `com.stocktrader.config` — Spring `@Configuration` classes, picked up via component scan of
+  `com.stocktrader` (see [`StocktraderApplication`](src/main/java/com/stocktrader/app/StocktraderApplication.java)),
+  e.g. [`VaultConfig`](src/main/java/com/stocktrader/config/VaultConfig.java), which just defines
+  the `VaultTemplate` bean.
 - `com.stocktrader.domain.vault` — plain service classes, e.g.
   [`SecretService`](src/main/java/com/stocktrader/domain/vault/SecretService.java), a `@Service`
   for reading KV v2 secrets (not wired to anything yet, in place for when DB credentials move into
