@@ -1,8 +1,5 @@
-package com.stocktrader.domain.kiwoom
+package com.stocktrader.domain.kiwoom.auth
 
-import com.stocktrader.domain.kiwoom.auth.KiwoomOAuthClient
-import com.stocktrader.domain.kiwoom.auth.KiwoomToken
-import com.stocktrader.domain.kiwoom.auth.KiwoomTokenService
 import reactor.core.publisher.Mono
 import spock.lang.Specification
 

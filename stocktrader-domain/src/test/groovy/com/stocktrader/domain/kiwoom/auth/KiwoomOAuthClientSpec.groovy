@@ -1,7 +1,6 @@
-package com.stocktrader.domain.kiwoom
+package com.stocktrader.domain.kiwoom.auth
 
-import com.stocktrader.domain.kiwoom.auth.KiwoomCredentials
-import com.stocktrader.domain.kiwoom.auth.KiwoomOAuthClient
+import com.stocktrader.domain.kiwoom.KiwoomProperties
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpHandler
 import com.sun.net.httpserver.HttpServer
@@ -40,7 +39,7 @@ class KiwoomOAuthClientSpec extends Specification {
     }
 
     private KiwoomOAuthClient newClient() {
-        new KiwoomOAuthClient(WebClient.builder(), baseUrl, new KiwoomCredentials("APPKEY123", "APPSECRET456"))
+        new KiwoomOAuthClient(WebClient.builder(), new KiwoomCredentials("APPKEY123", "APPSECRET456"), new KiwoomProperties(baseUrl))
     }
 
     def "issueToken sends the spec-shaped request and parses a successful response"() {
