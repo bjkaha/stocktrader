@@ -33,3 +33,6 @@ vault:
   secret-paths:
     database: ${VAULT_DATABASE_SECRET_PATH:stocktrader/database}
     application: ${VAULT_APPLICATION_SECRET_PATH:stocktrader/application}
+
+kiwoom:
+  base-url: ${KIWOOM_BASE_URL:https://api.kiwoom.com}
