@@ -30,5 +30,6 @@ vault:
   app-role:
     role-id: ${VAULT_ROLE_ID:unset}
     secret-id: ${VAULT_SECRET_ID:unset}
-  database:
-    secret-path: ${VAULT_DATABASE_SECRET_PATH:stocktrader/database}
+  secret-paths:
+    database: ${VAULT_DATABASE_SECRET_PATH:stocktrader/database}
+    application: ${VAULT_APPLICATION_SECRET_PATH:stocktrader/application}
