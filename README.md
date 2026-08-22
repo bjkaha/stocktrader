@@ -1,21 +1,20 @@
 # stocktrader
 
-Multi-module Spring Boot project (currently a bare-bones skeleton).
+Single-module Spring Boot project (currently a bare-bones skeleton).
 
-## Modules
+## Structure
 
-- `stocktrader-domain` — split into two packages:
-  - `com.stocktrader.config` — Spring `@Configuration` classes:
-    [`DomainConfig`](stocktrader-domain/src/main/java/com/stocktrader/config/DomainConfig.java)
-    (imported by `stocktrader-app`) component-scans `com.stocktrader.domain` for services and
-    imports [`VaultConfig`](stocktrader-domain/src/main/java/com/stocktrader/config/VaultConfig.java),
-    which just defines the `VaultTemplate` bean.
-  - `com.stocktrader.domain.vault` — plain service classes, e.g.
-    [`SecretService`](stocktrader-domain/src/main/java/com/stocktrader/domain/vault/SecretService.java),
-    a `@Service` for reading KV v2 secrets (not wired to anything yet, in place for when DB
-    credentials move into Vault).
-- `stocktrader-app` — Spring MVC app. Depends on `stocktrader-domain` and imports its config.
-  Currently just exposes `GET /hello` → `"Hello"`.
+- `com.stocktrader.config` — Spring `@Configuration` classes:
+  [`DomainConfig`](src/main/java/com/stocktrader/config/DomainConfig.java) component-scans
+  `com.stocktrader.domain` for services and imports
+  [`VaultConfig`](src/main/java/com/stocktrader/config/VaultConfig.java), which just defines the
+  `VaultTemplate` bean.
+- `com.stocktrader.domain.vault` — plain service classes, e.g.
+  [`SecretService`](src/main/java/com/stocktrader/domain/vault/SecretService.java), a `@Service`
+  for reading KV v2 secrets (not wired to anything yet, in place for when DB credentials move into
+  Vault).
+- `com.stocktrader.app` — Spring MVC app entry point. Currently just exposes `GET /hello` →
+  `"Hello"`.
 
 ## Tech stack
 
@@ -28,7 +27,7 @@ Multi-module Spring Boot project (currently a bare-bones skeleton).
 ## Running locally (no Docker)
 
 ```bash
-./gradlew :stocktrader-app:bootRun
+./gradlew bootRun
 ```
 
 Then `curl http://localhost:8080/hello`.

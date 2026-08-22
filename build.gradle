@@ -1,41 +1,44 @@
 plugins {
-    id 'org.springframework.boot' version '3.5.3' apply false
-    id 'io.spring.dependency-management' version '1.1.7' apply false
+    id 'java'
+    id 'groovy'
+    id 'org.springframework.boot' version '3.5.3'
+    id 'io.spring.dependency-management' version '1.1.7'
 }
 
-allprojects {
-    group = 'com.stocktrader'
-    version = '0.0.1-SNAPSHOT'
+group = 'com.stocktrader'
+version = '0.0.1-SNAPSHOT'
 
-    repositories {
-        mavenCentral()
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
-subprojects {
-    apply plugin: 'java'
-    apply plugin: 'groovy'
-    apply plugin: 'io.spring.dependency-management'
+repositories {
+    mavenCentral()
+}
 
-    java {
-        toolchain {
-            languageVersion = JavaLanguageVersion.of(21)
-        }
-    }
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jdbc'
+    implementation 'org.springframework.vault:spring-vault-core:3.2.1'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations'
+    implementation 'org.questdb:questdb-client:1.3.8'
+    runtimeOnly 'org.postgresql:postgresql'
 
-    dependencyManagement {
-        imports {
-            mavenBom "org.springframework.boot:spring-boot-dependencies:3.5.3"
-        }
-    }
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.spockframework:spock-core:2.4-M6-groovy-4.0'
+    testImplementation 'org.spockframework:spock-spring:2.4-M6-groovy-4.0'
+    testImplementation 'net.bytebuddy:byte-buddy'
+    testImplementation 'org.objenesis:objenesis:3.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
 
-    dependencies {
-        testImplementation 'org.spockframework:spock-core:2.4-M6-groovy-4.0'
-        testImplementation 'org.spockframework:spock-spring:2.4-M6-groovy-4.0'
-        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    }
+test {
+    useJUnitPlatform()
+}
 
-    test {
-        useJUnitPlatform()
-    }
+bootJar {
+    archiveFileName = 'stocktrader.jar'
 }

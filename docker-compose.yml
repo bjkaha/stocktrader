@@ -2,7 +2,7 @@ services:
   app:
     build:
       context: .
-      dockerfile: stocktrader-app/Dockerfile
+      dockerfile: Dockerfile
     environment:
       VAULT_URI: ${VAULT_URI}
       VAULT_ROLE_ID: ${VAULT_ROLE_ID}
